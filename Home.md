@@ -1,1 +1,1 @@
-Welcome to the rudf wiki!
+Welcome to the Oxigraph wiki!
