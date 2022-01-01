@@ -1,5 +1,4 @@
-To ease the structure of this document, it is organized as a FAQ.
-The current answers target the upcoming v0.3 version. This is a work in progress (hence the huge number of TODOs in the document). Feedbacks and ideas are very welcomed! Feel free to open discussions in [the discussion space](/oxigraph/oxigraph/discussions).
+This document is organized as a FAQ to ease its structure. The current answers target the upcoming v0.3 version. Oxigraph is a work in progress (hence the huge number of TODOs in the document). Feedbacks and ideas are very welcome! Feel free to open discussions in [the discussion space](/oxigraph/oxigraph/discussions).
 
 ## What is Oxigraph goal?
 Oxigraph aims at providing an efficient database for RDF/SPARQL for mixed read/write workloads.
