@@ -67,4 +67,4 @@ The store records the presence of empty graphs and, so, properly supports the `C
 
 The `LOAD` operation is supported with the [Turtle](https://www.w3.org/TR/turtle/), [N-Triples](https://www.w3.org/TR/n-triples/), and [RDF XML](https://www.w3.org/TR/rdf-syntax-grammar/) formats. A valid `Content-Type` should be returned by HTTP responses.
 
-Oxigraph implements SPARQL-star updates following [the Community Group Report Draft](https://w3c.github.io/rdf-star/cg-spec/editors_draft.html#sparql-star). This support is _experimental_ and might change following the [W3C RDF-star Working Group work](https://www.w3.org/groups/wg/rdf-star). Changes are still considered breaking and will lead to a major Oxigraph update.
+Oxigraph implements SPARQL-star Update following [the Community Group Report Draft](https://w3c.github.io/rdf-star/cg-spec/editors_draft.html#sparql-star-update). This support is _experimental_ and might change following the [W3C RDF-star Working Group work](https://www.w3.org/groups/wg/rdf-star). Changes are still considered breaking and will lead to a major Oxigraph update.
