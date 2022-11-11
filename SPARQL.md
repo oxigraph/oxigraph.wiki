@@ -11,13 +11,13 @@ Oxigraph provides native support for numerical, calendar, and duration XSD liter
 
 Useful definition: An **Oxigraph Decimal** is a decimal number that can be stored inside of a 128 bits signed integer (`i128` in Rust) when multiplied by 10¹⁸.
 
-- `xsd:float` and `xsd:double` are encoded as native 32 bits and 64 bits floating points numbers (`f32` and `f64` in Rust).
-- `xsd:integer` and its sub-types are encoded as 64 bits signed integers (`i64` in Rust).
-- `xsd:decimal` are encoded using an _Oxigraph Decimal_.
-- `xsd:dateTime`, `xsd:dateTimeStamp`, `xsd:time`, `xsd:date`, `xsd:gYearMonth`, `xsd:gYear`, `xsd:gMonthDay`, `xsd:gMonth` and `xsd:gDay` are encoded as their [time on timeline value](https://www.w3.org/TR/xmlschema11-2/#vp-dt-timeOnTimeline) using an _Oxigraph Decimal_ and an optional timezone offset in minutes using a 16 bits signed integers (`i16` in Rust).
-- `xsd:dateTimeDuration` is encoded as a number of seconds using an _Oxigraph Decimal_.
-- `xsd:yearMonthDuration` is encoded as a number of months using a  64 bits signed integers (`i64` in Rust).
-- `xsd:duration` is encoded as a pair of a `xsd:yearMonthDuration`and a `xsd:dateTimeDuration`.
+- [`xsd:float`](https://www.w3.org/TR/xmlschema11-2/#float) and [`xsd:double`](https://www.w3.org/TR/xmlschema11-2/#double) are encoded as native 32 bits and 64 bits floating points numbers (`f32` and `f64` in Rust).
+- [`xsd:integer`](https://www.w3.org/TR/xmlschema11-2/#integer) and its sub-types are encoded as 64 bits signed integers (`i64` in Rust).
+- [`xsd:decimal`](https://www.w3.org/TR/xmlschema11-2/#decimal) are encoded using an _Oxigraph Decimal_.
+- [`xsd:dateTime`](https://www.w3.org/TR/xmlschema11-2/#dateTime), [`xsd:dateTimeStamp`](https://www.w3.org/TR/xmlschema11-2/#dateTimeStamp), [`xsd:time`](https://www.w3.org/TR/xmlschema11-2/#time), [`xsd:date`](https://www.w3.org/TR/xmlschema11-2/#date), [`xsd:gYearMonth`](https://www.w3.org/TR/xmlschema11-2/#gYearMonth), [`xsd:gYear`](https://www.w3.org/TR/xmlschema11-2/#gYear), [`xsd:gMonthDay`](https://www.w3.org/TR/xmlschema11-2/#gMonthDay), [`xsd:gMonth`](https://www.w3.org/TR/xmlschema11-2/#gMonth) and [`xsd:gDay`](https://www.w3.org/TR/xmlschema11-2/#gDay) are encoded as their [time on timeline value](https://www.w3.org/TR/xmlschema11-2/#vp-dt-timeOnTimeline) using an _Oxigraph Decimal_ and an optional timezone offset in minutes using a 16 bits signed integers (`i16` in Rust).
+- [`xsd:dayTimeDuration`](https://www.w3.org/TR/xmlschema11-2/#dayTimeDuration) is encoded as a number of seconds using an _Oxigraph Decimal_.
+- [`xsd:yearMonthDuration`](https://www.w3.org/TR/xmlschema11-2/#yearMonthDuration) is encoded as a number of months using a  64 bits signed integers (`i64` in Rust).
+- [`xsd:duration`](https://www.w3.org/TR/xmlschema11-2/#duration) is encoded as a pair of a `xsd:yearMonthDuration` and a `xsd:dayTimeDuration`.
 
 The literals encoding is _experimental_ and might change in the future. Changes are still considered breaking and will lead to a major Oxigraph update.
 
@@ -36,10 +36,10 @@ Some differences from the specification should be noted:
   - Plain literals have a datatype: `DATATYPE("foo") = xsd:string` and `DATATYPE("foo"@en) = rdf:langString`. This implies that `sameTerm("foo", "foo"^^xsd:string)` is true.
   - Blank nodes are allowed to be used as graph names inside of the results but it is still not allowed to write a blank node as a graph name inside of the query.
 - Oxigraph normalizes numbers, boolean, calendar, and duration literals.
-  - For numbers, the represented datatypes are `xsd:integer`, `xsd:decimal`, `xsd:float` and `xsd:double`. The XSD derived types of `xsd:integer` are transparently converted to `xsd:integer`. The lexical value is always normalized when it can be encoded using the native encoding support. For example `"01"^^xsd:integer` is normalized to `"1"^^xsd:integer`.
+  - For numbers, the represented datatypes are [`xsd:integer`](https://www.w3.org/TR/xmlschema11-2/#integer), [`xsd:decimal`](https://www.w3.org/TR/xmlschema11-2/#decimal), [`xsd:float`](https://www.w3.org/TR/xmlschema11-2/#float) and [`xsd:double`](https://www.w3.org/TR/xmlschema11-2/#double). The XSD derived types of `xsd:integer` are transparently converted to `xsd:integer`. The lexical value is always normalized when it can be encoded using the native encoding support. For example `"01"^^xsd:integer` is normalized to `"1"^^xsd:integer`.
   - Booleans are normalized as `"true"^^xsd:boolean` and `"false"^^xsd:boolean`.
-  - Calendar values (`xsd:dateTime`, `xsd:time`, `xsd:date`, `xsd:gYearMonth`, `xsd:gYear`, `xsd:gMonthDay`, `xsd:gMonth` and `xsd:gDay`) are normalized and serialized using the canonical form when they can be encoded using the native encoding support. For example `"01:01:01+00:00"^^xsd:date` is normalized as `"01:01:01Z"^^xsd:date`. `xsd:dateTimeStamp` is normalized as `xsd:dateTime`.
-  - Duration values (`xsd:duration`, `xsd:dayTimeDuration` and `xsd:yearMonthDuration`) are normalized and serialized using the canonical form when they can be encoded using the native encoding support. For example `"PT3600S"^^xsd:duration` is normalized as `"PT1H"^^xsd:duration`.
+  - Calendar values ([`xsd:dateTime`](https://www.w3.org/TR/xmlschema11-2/#dateTime), [`xsd:time`](https://www.w3.org/TR/xmlschema11-2/#time), [`xsd:date`](https://www.w3.org/TR/xmlschema11-2/#date), [`xsd:gYearMonth`](https://www.w3.org/TR/xmlschema11-2/#gYearMonth), [`xsd:gYear`](https://www.w3.org/TR/xmlschema11-2/#gYear), [`xsd:gMonthDay`](https://www.w3.org/TR/xmlschema11-2/#gMonthDay), [`xsd:gMonth`](https://www.w3.org/TR/xmlschema11-2/#gMonth) and [`xsd:gDay`](https://www.w3.org/TR/xmlschema11-2/#gDay)) are normalized and serialized using the canonical form when they can be encoded using the native encoding support. For example `"01:01:01+00:00"^^xsd:date` is normalized as `"01:01:01Z"^^xsd:date`. [`xsd:dateTimeStamp`](https://www.w3.org/TR/xmlschema11-2/#dateTimeStamp) is normalized to `xsd:dateTime`.
+  - Duration values ([`xsd:duration`](https://www.w3.org/TR/xmlschema11-2/#duration), [`xsd:dayTimeDuration`](https://www.w3.org/TR/xmlschema11-2/#dayTimeDuration) and [`xsd:yearMonthDuration`](https://www.w3.org/TR/xmlschema11-2/#yearMonthDuration)) are normalized and serialized using the canonical form when they can be encoded using the native encoding support. For example `"PT3600S"^^xsd:duration` is normalized as `"PT1H"^^xsd:duration`.
 
 ## Extensions
 
@@ -49,12 +49,15 @@ Oxigraph implements SPARQL-star following [the Community Group Report Draft](htt
 
 This support is _experimental_ and might change following the [W3C RDF-star Working Group work](https://www.w3.org/groups/wg/rdf-star). Changes are still considered breaking and will lead to a major Oxigraph update.
 
-### Operator on XSD datatypes.
+### Operator on XSD datatypes
 
 Oxigraph supports more datatypes with native operators:
-- Semantic equality (`=` and `!=`) and ordering (`>`, `>=`, `<`, `<=`) on `xsd:time`, `xsd:date`, `xsd:gYearMonth`, `xsd:gYear`, `xsd:gMonthDay`, `xsd:gMonth`, `xsd:gDay`, `xsd:duration`, `xsd:dayTimeDuration` and `xsd:yearMonthDuration` following the [XML Schema Definition specification](https://www.w3.org/TR/xmlschema11-2/).
-- Algebraic operators (`+`, `-`, `*`, `/`) on calendar and duration literals following [XPath 2.0 Functions and Operators spec](https://www.w3.org/TR/xquery-operators/).
-- `YEAR`, `MONTH`, `DAY`, `HOURS`, `MINUTES`, `SECONDS`, `TIMEZONE` an `TZ` functions on `xsd:time`, `xsd:date`, `xsd:gYearMonth`, `xsd:gYear`, `xsd:gMonthDay`, `xsd:gMonth` and `xsd:gDay`.
+- Semantic equality (`=` and `!=`) and ordering (`>`, `>=`, `<`, `<=`) are possible on [`xsd:time`](https://www.w3.org/TR/xmlschema11-2/#time), [`xsd:date`](https://www.w3.org/TR/xmlschema11-2/#date), [`xsd:gYearMonth`](https://www.w3.org/TR/xmlschema11-2/#gYearMonth), [`xsd:gYear`](https://www.w3.org/TR/xmlschema11-2/#gYear), [`xsd:gMonthDay`](https://www.w3.org/TR/xmlschema11-2/#gMonthDay), [`xsd:gMonth`](https://www.w3.org/TR/xmlschema11-2/#gMonth), [`xsd:gDay`](https://www.w3.org/TR/xmlschema11-2/#gDay), [`xsd:duration`](https://www.w3.org/TR/xmlschema11-2/#duration), [`xsd:dayTimeDuration`](https://www.w3.org/TR/xmlschema11-2/#dayTimeDuration) and [`xsd:yearMonthDuration`](https://www.w3.org/TR/xmlschema11-2/#yearMonthDuration) following the [XML Schema Definition specification](https://www.w3.org/TR/xmlschema11-2/) and the [XPath comparison operators on duration, date and time values](https://www.w3.org/TR/xquery-operators/#comp.duration.datetime). Equality and ordering is also possible between `xsd:duration` and its two derived types using [the approach described in the XML Schema specification](https://www.w3.org/TR/xmlschema11-2/#duration).
+- Algebraic operators (`+`, `-`, `*`, `/`) are sometime available on calendar and duration literals following [XPath 2.0 Functions and Operators spec](https://www.w3.org/TR/xquery-operators/). This includes [XPath Aarithmetic operators on durations, dates and times](https://www.w3.org/TR/xquery-operators/#dateTime-arithmetic) and additions and subtractions on `xsd:duration`, `xsd:dayTimeDuration` and `xsd:yearMonthDuration`.
+
+- `YEAR`, `MONTH`, `DAY`, `HOURS`, `MINUTES`, `SECONDS`, `TIMEZONE` an `TZ` functions are implemented on [`xsd:time`](https://www.w3.org/TR/xmlschema11-2/#time), [`xsd:date`](https://www.w3.org/TR/xmlschema11-2/#date), [`xsd:gYearMonth`](https://www.w3.org/TR/xmlschema11-2/#gYearMonth), [`xsd:gYear`](https://www.w3.org/TR/xmlschema11-2/#gYear), [`xsd:gMonthDay`](https://www.w3.org/TR/xmlschema11-2/#gMonthDay), [`xsd:gMonth`](https://www.w3.org/TR/xmlschema11-2/#gMonth) and [`xsd:gDay`](https://www.w3.org/TR/xmlschema11-2/#gDay) using plain access on the [seven property model fields](https://www.w3.org/TR/xmlschema11-2/#theSevenPropertyModel).
+- The [`xsd:time`](https://www.w3.org/TR/xmlschema11-2/#time) and [`xsd:date`](https://www.w3.org/TR/xmlschema11-2/#date) cast operations are provided. They are only able to cast from `xsd:string` or from `xsd:dateTime`.
+- The [`xsd:duration`](https://www.w3.org/TR/xmlschema11-2/#duration), [`xsd:dayTimeDuration`](https://www.w3.org/TR/xmlschema11-2/#dayTimeDuration) and [`xsd:yearMonthDuration`](https://www.w3.org/TR/xmlschema11-2/#yearMonthDuration) cast operations are provided. They are only able to cast from `xsd:string` or from `xsd:duration`.
 
 The fact that these operators are implemented on these datatypes is _stable_ and should not change. The actual behaviors are _experimental_ and might change if, e.g. SPARQL 1.2 is created with a conflicting point of view on these operators' behaviors.
 
