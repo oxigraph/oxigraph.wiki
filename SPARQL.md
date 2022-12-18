@@ -24,9 +24,9 @@ The literals encoding is _experimental_ and might change in the future. Changes 
 ## Differences from the [SPARQL 1.1 Query spec](https://www.w3.org/TR/sparql11-query/) and the [SPARQL 1.1 Federated Query spec](https://www.w3.org/TR/sparql11-federated-query/) 
 
 Some differences from the specification should be noted:
-- Path queries that return all terms in the database are not supported yet. For example, the following query will fail:
+- Path queries that targets an unbound named graph are not supported yet. For example, the following query will fail:
   ```sparql
-  SELECT * WHERE { ?s <http://example.com/p>? ?s }
+  SELECT * WHERE { GRAPH ?g { ?s <http://example.com/p>? ?s } }
   ```
 - Oxigraph rejects some federated queries where the service URL is a variable. For example:
   ```sparql
