@@ -61,7 +61,7 @@ Oxigraph supports more datatypes with native operators:
 
 The fact that these operators are implemented on these datatypes is _stable_ and should not change. The actual behaviors are _experimental_ and might change if, e.g. SPARQL 1.2 is created with a conflicting point of view on these operators' behaviors. The `ADJUST` function is _unstable_ and its behaviors might change.
 
-#### [SEP 0006](https://github.com/w3c/sparql-12/blob/main/SEP/SEP-0002/sep-0006.md) and [SEP 0007](https://github.com/w3c/sparql-12/blob/main/SEP/SEP-0002/sep-0007.md): lateral joins
+#### [SEP 0006](https://github.com/w3c/sparql-12/blob/main/SEP/SEP-0006/sep-0006.md) and [SEP 0007](https://github.com/w3c/sparql-12/blob/main/SEP/SEP-0007/sep-0007.md): lateral joins
 
 Oxigraph implements the `LATERAL` keyword following the behaviors described in [SEP 0006](https://github.com/w3c/sparql-12/blob/main/SEP/SEP-0002/sep-0006.md). This implementation is compatible with [Apache Jena](https://jena.apache.org/documentation/query/lateral-join.html).
 
