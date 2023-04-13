@@ -17,7 +17,7 @@ Oxigraph stores its data in a key-value store. It uses one table (`id2str`) to f
 
 For triples in the default graph Oxigraph stores three combinations:
 * `spo`: subject > predicate > object
-* `pso`: predicate > object > subject
+* `pos`: predicate > object > subject
 * `osp`: object > subject > predicate
 
 For triples in the other graphs Oxigraph stores six combinations:
