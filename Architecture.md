@@ -86,7 +86,7 @@ TODO: figure out a way to implement it without hitting too much read and write p
 
 Oxigraph ensure the "repeatable read" isolation level: the store only exposes changes that have been "committed" (i.e. no partial writes) and the exposed state does not change for the complete duration of a read operation (e.g. a SPARQL query) or a read/write operation (e.g. a SPARQL update).
 
-Inside of RocksDB, reads isolation is implemented by [taking a snapshot](https://github.com/facebook/rocksdb/wiki/Snapshot) of the database state at the beginning of the read operation. Writes are implemented with [RocksDB pessimistic transactions](https://github.com/facebook/rocksdb/wiki/Transactions) and by taking a snapshot at the transaction beginning for consistent reads during the transaction.
+Inside of RocksDB, reads isolation is implemented by [taking a snapshot](https://github.com/facebook/rocksdb/wiki/Snapshot) of the database state at the beginning of the read operation. Writes are implemented as an atomic batch write done at the end of the transaction and by taking a snapshot at the transaction beginning for consistent reads during the transaction. It leads to some read/write conflicts not being detected, if a write happens between the time the snapshot is taken and the time the transaction write batch is added to RocksDB.
 
 In the in-memory storage, read isolation is implemented using the [MVCC](https://en.wikipedia.org/wiki/Multiversion_concurrency_control) approach. However, concurrent writes are not supported yet, only a single write transaction is allowed at any time, upgrading the "repeatable read" isolation level to full serializability.
 
